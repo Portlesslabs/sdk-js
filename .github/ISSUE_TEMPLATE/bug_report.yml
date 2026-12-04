@@ -1,0 +1,46 @@
+name: 🐛 Bug report
+description: Something in the SDK doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! **Never paste an API key** (`pl_live_...`). Replace it with `pl_live_****`.
+        Security issues go through a [private advisory](https://github.com/portlesslabs/sdk-js/security/advisories/new) instead.
+  - type: input
+    id: version
+    attributes:
+      label: SDK version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      options: [Node.js, Bun, Deno, Cloudflare Workers, Vercel Edge, Browser, Other]
+    validations:
+      required: true
+  - type: input
+    id: runtime-version
+    attributes:
+      label: Runtime version
+      placeholder: "Node.js 22.11.0"
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the error `name`, `code`, `status` and `requestId` if you have them.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?

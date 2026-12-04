@@ -1,0 +1,8 @@
+{
+  "//": "Typechecks the TypeScript code blocks extracted from README.md by scripts/readme-snippets.mjs.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noUnusedLocals": false
+  },
+  "include": [".readme-snippets/*.ts"]
+}

@@ -1,0 +1,10 @@
+# Normalise line endings: LF in the repo, whatever the OS.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary
+
+# Keep generated files out of diffs and language stats.
+pnpm-lock.yaml linguist-generated=true -diff
+src/version.ts linguist-generated=true

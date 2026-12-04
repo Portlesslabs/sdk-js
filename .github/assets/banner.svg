@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Portless SDK for TypeScript">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#151b3a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#grid)"/>
+
+  <!-- Title -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+    <text x="80" y="118" fill="#94a3b8" font-size="22" font-weight="600" letter-spacing="4">@PORTLESSLABS/SDK</text>
+    <text x="80" y="190" fill="#f8fafc" font-size="64" font-weight="800">Portless SDK</text>
+    <text x="80" y="240" fill="url(#accent)" font-size="30" font-weight="700">for TypeScript</text>
+    <text x="80" y="292" fill="#cbd5e1" font-size="22">Call any MCP tool through one gateway.</text>
+  </g>
+
+  <!-- Diagram: agents -> gateway -> servers -->
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M790 110 C 870 110, 880 180, 950 180" stroke="#34d399" stroke-opacity="0.7"/>
+    <path d="M790 180 L 950 180" stroke="#34d399" stroke-opacity="0.7"/>
+    <path d="M790 250 C 870 250, 880 180, 950 180" stroke="#34d399" stroke-opacity="0.7"/>
+    <path d="M1010 180 C 1080 180, 1090 110, 1170 110" stroke="#60a5fa" stroke-opacity="0.7"/>
+    <path d="M1010 180 L 1170 180" stroke="#60a5fa" stroke-opacity="0.7"/>
+    <path d="M1010 180 C 1080 180, 1090 250, 1170 250" stroke="#60a5fa" stroke-opacity="0.7"/>
+  </g>
+
+  <!-- Agents -->
+  <g fill="#1e293b" stroke="#34d399" stroke-width="2">
+    <circle cx="770" cy="110" r="18"/>
+    <circle cx="770" cy="180" r="18"/>
+    <circle cx="770" cy="250" r="18"/>
+  </g>
+  <g fill="#34d399">
+    <circle cx="770" cy="110" r="6"/>
+    <circle cx="770" cy="180" r="6"/>
+    <circle cx="770" cy="250" r="6"/>
+  </g>
+
+  <!-- Gateway -->
+  <circle cx="980" cy="180" r="90" fill="url(#glow)"/>
+  <rect x="940" y="140" width="80" height="80" rx="20" fill="#0f172a" stroke="url(#accent)" stroke-width="3"/>
+  <path d="M962 180 h36 M986 168 l12 12 -12 12" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Servers -->
+  <g fill="#1e293b" stroke="#60a5fa" stroke-width="2">
+    <rect x="1170" y="92" width="44" height="36" rx="8"/>
+    <rect x="1170" y="162" width="44" height="36" rx="8"/>
+    <rect x="1170" y="232" width="44" height="36" rx="8"/>
+  </g>
+  <g stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round">
+    <path d="M1180 104 h24 M1180 116 h14"/>
+    <path d="M1180 174 h24 M1180 186 h14"/>
+    <path d="M1180 244 h24 M1180 256 h14"/>
+  </g>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" text-anchor="middle" font-weight="600" letter-spacing="1">
+    <text x="770" y="305">AGENTS</text>
+    <text x="980" y="305">PORTLESS</text>
+    <text x="1192" y="305">MCP SERVERS</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "//": "Library sources only, with NO Node.js types: proves src/ is runtime-agnostic.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "paths": {}
+  },
+  "include": ["src"]
+}

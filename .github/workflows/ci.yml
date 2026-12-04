@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - name: E2E (only when the secret is configured)
+        if: ${{ matrix.node == 22 && env.PORTLESS_E2E_API_KEY != '' }}
+        run: pnpm test:e2e
+        env:
+          PORTLESS_E2E_API_KEY: ${{ secrets.PORTLESS_E2E_API_KEY }}
+          PORTLESS_E2E_BASE_URL: ${{ vars.PORTLESS_E2E_BASE_URL }}
+          PORTLESS_E2E_TOOL: ${{ vars.PORTLESS_E2E_TOOL }}
+      - run: pnpm build
+      - run: pnpm smoke
+      - run: pnpm examples:check
+
+  package:
+    name: Package checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: publint + are-the-types-wrong
+        run: pnpm check:package
+      - name: Size check
+        run: pnpm size
+      - name: No runtime dependencies
+        run: node -e "const p=require('./package.json'); if (Object.keys(p.dependencies||{}).length) { console.error('runtime dependencies are not allowed'); process.exit(1) }"
